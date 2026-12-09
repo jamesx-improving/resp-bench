@@ -1,5 +1,5 @@
 {
-    "description": "12h overnight memory-leak soak - Go valkey-glide 2.6.0-rc5, one cell. RSS trend: scripts/plot_memory.py; throughput/p99/heap-vs-native time series: scripts/plot_intervals.py (30s interval records).",
+    "description": "12h overnight memory-leak soak - Go valkey-glide 2.7.0-rc1, one cell. RSS trend: scripts/plot_memory.py; throughput/p99/heap-vs-native time series: scripts/plot_intervals.py (30s interval records).",
     "x_axis": "connections",
     "workload_template": "configs/workloads/reference/soak-standalone-12h.json",
     "iterations": 1,
