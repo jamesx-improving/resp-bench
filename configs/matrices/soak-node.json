@@ -1,7 +1,7 @@
 {
-    "description": "12h overnight memory-leak soak - Node.js valkey-glide 2.7.0-rc1, one cell. RSS trend: scripts/plot_memory.py; throughput/p99/heap-vs-native time series: scripts/plot_intervals.py (30s interval records).",
+    "description": "23h memory-leak soak - Node.js valkey-glide 2.7.0-rc2, one cell. RSS trend: scripts/plot_memory.py; throughput/p99/heap-vs-native time series: scripts/plot_intervals.py (30s interval records).",
     "x_axis": "connections",
-    "workload_template": "configs/workloads/reference/soak-standalone-12h.json",
+    "workload_template": "configs/workloads/reference/soak-standalone-23h.json",
     "iterations": 1,
     "cpu_interval": 5,
     "dimensions": {

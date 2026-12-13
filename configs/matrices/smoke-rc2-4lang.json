@@ -1,0 +1,17 @@
+{
+    "description": "Pre-launch smoke for the 2.7.0-rc2 perf/soak runs: every GLIDE binding (Java, Node.js, Python, Go) once, 1 connection, 10s STEADY. Proves each released rc2 artifact installs, builds and runs on the AWS image before the 12 real stacks launch. Not a measurement.",
+    "x_axis": "connections",
+    "workload_template": "configs/workloads/reference/basic-standalone-single-client-10-secs.json",
+    "iterations": 1,
+    "dimensions": {
+        "connections": [
+            1
+        ],
+        "driver_config": [
+            "configs/drivers/high-throughput/valkey-glide.json",
+            "configs/drivers/high-throughput/valkey-glide-node.json",
+            "configs/drivers/high-throughput/valkey-glide-python.json",
+            "configs/drivers/high-throughput/valkey-glide-go.json"
+        ]
+    }
+}

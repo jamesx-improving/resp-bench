@@ -1,0 +1,64 @@
+{
+    "schema_version": "1.0",
+    "benchmark_profile": {
+        "name": "Soak - Standalone, 23h STEADY state",
+        "description": "Memory-leak soak: populate 100K keys, then hold 80/20 GET/SET for 23 hours. Identical to soak-standalone-12h.json except the STEADY duration; 23h keeps STEADY + warm-up + upload inside the template's 1440-min runtime-cap ceiling. Compare with the first 12h for a like-for-like check against 12h runs. STEADY writes a 30s interval record to <label>.interval.ndjson (docs/INTERVAL_REPORTING.md).",
+        "version": "1.0.0"
+    },
+    "phases": [
+        {
+            "id": "WARMUP",
+            "description": "Populate the keyspace with sequential SETs so STEADY GETs hit",
+            "connections": 64,
+            "cps_limit": -1,
+            "rps_limit": -1,
+            "completion": {
+                "type": "requests",
+                "requests": 100000
+            },
+            "keyspace": {
+                "keys_count": 100000,
+                "key_size_bytes": 16,
+                "key_prefix": "soak:",
+                "generation_alg": "sequential_int"
+            },
+            "commands": [
+                {
+                    "command": "set",
+                    "weight": 1.0,
+                    "data_size_bytes": 512
+                }
+            ]
+        },
+        {
+            "id": "STEADY",
+            "description": "23h steady-state 80/20 GET/SET - the window the leak verdict is fitted over",
+            "connections": 64,
+            "cps_limit": -1,
+            "rps_limit": -1,
+            "reporting_interval_seconds": 30,
+            "completion": {
+                "type": "duration",
+                "seconds": 82800
+            },
+            "keyspace": {
+                "keys_count": 100000,
+                "key_size_bytes": 16,
+                "key_prefix": "soak:",
+                "generation_alg": "uniform_rand",
+                "seed": 12345
+            },
+            "commands": [
+                {
+                    "command": "get",
+                    "weight": 0.8
+                },
+                {
+                    "command": "set",
+                    "weight": 0.2,
+                    "data_size_bytes": 512
+                }
+            ]
+        }
+    ]
+}

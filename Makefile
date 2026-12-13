@@ -332,8 +332,10 @@ PIP_FLAGS?=
 # pip3.11), and when it does exist it can belong to a different interpreter than
 # the `python` that python-run uses. The module form is always the same
 # interpreter as `python`.
+# --only-binary=valkey-glide: GLIDE must come from a released wheel; never fall
+# back to building its sdist from source (fails loudly if no wheel matches).
 python-build:
-	cd python && python -m pip install $(PIP_FLAGS) -e .
+	cd python && python -m pip install $(PIP_FLAGS) --only-binary=valkey-glide -e .
 
 python-test:
 	cd python && python -m pytest

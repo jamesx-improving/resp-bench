@@ -1,7 +1,7 @@
 {
     "description": "Control soak for soak-node: identical workload with ioredis instead of GLIDE. Launch on its own instance in parallel; a flat control with a rising GLIDE series isolates the growth to GLIDE rather than the engine/harness.",
     "x_axis": "connections",
-    "workload_template": "configs/workloads/reference/soak-standalone-overnight.json",
+    "workload_template": "configs/workloads/reference/soak-standalone-23h.json",
     "iterations": 1,
     "cpu_interval": 5,
     "dimensions": {
